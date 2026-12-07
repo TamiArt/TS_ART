@@ -50,7 +50,7 @@ Work through these stages in order and resolve blocking issues before moving on.
 
 **Goal:** turn the current first draft into a coherent beginner learning route.
 
-- [ ] Review the sequence and prerequisites across all 20 modules and 84 lessons.
+- [ ] Review the sequence and prerequisites across all 22 modules and 92 authored lessons, including the dedicated teaching component in Module 21.
 - [ ] Find gaps, repetition, unexplained terms and abrupt jumps in difficulty.
 - [ ] Review art-materials and art-history claims; use reliable sources where factual claims need support.
 - [x] Add a structured oil-painting techniques guide to Art History: glazing, grisaille, imprimatura, underpainting/dead-colouring, scumbling, sfumato, impasto and alla prima, with practical steps, effects, historical examples and source links. This is a focused content addition, not completion of the full curriculum review.
@@ -99,7 +99,7 @@ This stage starts only after stages 1–3 are complete. Prioritize work by risk 
 ## Current application baseline
 
 - React + TypeScript + Vite.
-- 20 curriculum modules with 84 first-draft lessons.
+- 22 curriculum modules with 92 authored first-draft lessons. Module 21 uses a dedicated teaching component; Module 22 contains five structured colour lessons.
 - Lesson completion/reflections, journal, Colour Lab, workshops, Open Studio and portfolio use browser-local storage where implemented.
 - No accounts, cloud sync, server persistence or artwork uploads.
 - The Oil Paint Mixer is embedded in Colour Lab and supports task-based study, two primary pigments and an optional third pigment. Verify the current implementation and tests before treating stage 1 as complete.
@@ -164,7 +164,7 @@ This stage starts only after stages 1–3 are complete. Prioritize work by risk 
 - [x] Add regression tests for instruction-to-visual-action matching.
 - [x] Prioritize the lesson title when selecting a visual family; use narrower objective matching as a fallback so generic words like “форма” and “пространство” do not force a misleading topic.
 - [x] Add regression tests for generic lesson classification and title-over-objective priority.
-- [x] Add curriculum-wide unit tests: each of the 84 lessons must render one ordered visual stage per written step.
+- [x] Add curriculum-wide unit tests: each of the 92 authored lessons must render one ordered visual stage per written step.
 - [x] Test the classifier against portrait, landscape, still life, colour, tone, perspective, composition, proportion, line and paint examples.
 - [x] Give the final review stage a distinct completion marker on every lesson, including lessons with fewer than four steps; label intermediate stages distinctly and improve small-screen reading sizes.
 - [x] Vercel production build status is `success` for commit `0f7122c6a27d7cdcb8ece2e472ef13f90dcbcc75`, including the final-step marker and distinct stage-label fixes.
