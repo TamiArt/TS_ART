@@ -2,25 +2,69 @@ import { describe, expect, it } from "vitest";
 import { allLessons, curriculum } from "./curriculum";
 
 describe("TS·ART curriculum", () => {
-  it("contains all 21 modules in learning order", () => {
-    expect(curriculum).toHaveLength(21);
-    expect(curriculum.map((module) => module.id)).toEqual(Array.from({ length: 21 }, (_, index) => index + 1));
+  it("keeps modules in a continuous learning order", () => {
+    const moduleIds = curriculum.map((module) => module.id);
+
+    expect(moduleIds).toEqual(
+      Array.from({ length: curriculum.length }, (_, index) => index + 1)
+    );
+    expect(curriculum[curriculum.length - 1]).toMatchObject({
+      id: 22,
+      title: "Цвет: круг, тон, насыщенность и гармония",
+    });
   });
 
   it("provides authored lessons or a dedicated teaching component in every module", () => {
-    expect(curriculum.every((module) => module.status === "available" && (module.lessons.length > 0 || module.content === "oil-painting-techniques"))).toBe(true);
-    expect(curriculum.find((module) => module.content === "oil-painting-techniques")?.title).toBe("Техники масляной живописи");
-    expect(allLessons).toHaveLength(87);
+    expect(
+      curriculum.every(
+        (module) =>
+          module.status === "available" &&
+          (module.lessons.length > 0 || module.content === "oil-painting-techniques")
+      )
+    ).toBe(true);
+
+    const oilTechniquesModule = curriculum.find(
+      (module) => module.content === "oil-painting-techniques"
+    );
+    expect(oilTechniquesModule).toMatchObject({
+      id: 21,
+      title: "Техники масляной живописи",
+      lessons: [],
+    });
+
+    const colorModule = curriculum[curriculum.length - 1];
+    expect(colorModule.lessons.map((lesson) => lesson.id)).toEqual([
+      "m22-color-wheel",
+      "m22-tone-saturation",
+      "m22-color-harmony",
+      "m22-wada-sanzo",
+      "m22-pigment-mixing",
+    ]);
+  });
+
+  it("keeps lesson totals derived from curriculum data", () => {
+    const expectedLessons = curriculum.reduce(
+      (total, module) => total + module.lessons.length,
+      0
+    );
+
+    expect(allLessons).toHaveLength(expectedLessons);
+    expect(allLessons.length).toBeGreaterThan(0);
   });
 
   it("uses unique lesson IDs and complete learning steps", () => {
     const ids = allLessons.map((lesson) => lesson.id);
     expect(new Set(ids).size).toBe(ids.length);
+
     for (const lesson of allLessons) {
       expect(lesson.title.trim()).not.toBe("");
+      expect(lesson.duration.trim()).not.toBe("");
       expect(lesson.objective.trim()).not.toBe("");
+      expect(lesson.materials.trim()).not.toBe("");
       expect(lesson.steps.length).toBeGreaterThanOrEqual(3);
+      expect(lesson.steps.every((step) => step.trim().length > 0)).toBe(true);
       expect(lesson.selfCheck.length).toBeGreaterThanOrEqual(2);
+      expect(lesson.selfCheck.every((criterion) => criterion.trim().length > 0)).toBe(true);
     }
   });
 
